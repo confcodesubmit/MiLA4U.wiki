@@ -1,34 +1,21 @@
 ![MiLA4U Architecture](https://github.com/confcodesubmit/MiLA4U/blob/master/MiLA4U_Architecture.png)
 
 
+The overall architecture of MiLA4U consists of three layers, namely Edge, Fog and the Cloud.
 
-The set of IoT devices (sensors and actuators) can be found at the  Edge architectural layer. Sensors send the data sensed to the Fog layer based on data transfer frequency. They also periodically send their QoS data, i.e., battery level, memory consumption, etc.
+The set of IoT devices (sensors and actuators) can be found at the **Edge layer**. Sensors send the data sensed to the **Fog layer** based on data transfer frequency. They also periodically send their QoS data, i.e., battery level, memory consumption, etc.
 
-At the _Fog layer_ the lightweight computations on the sensed data and further architectural adaptations/re-configurations on the IoT devices, are performed. It consists of multiple Compute Node's made by a _Compute_ and an _Adapter_ components. 
-%The former is responsible for performing preliminary computations on the sensed data, such as data aggregation, cleaning, etc. 
-Here, the {\em Adapter} is responsible for handling the adaptation concerns at the device level~(Section~\ref{sec:deviceLevelAdapt}). To this aim, it makes use of QoS goals and ensures that these goals are met by continuously monitoring and analyzing the QoS data obtained from the devices. In case of any deviations from the defined QoS goals, it identifies a suitable adaptation plan based on the operational context of the IoT devices and the run-time metrics of microservices that are directly or indirectly associated with the IoT devices. The information on the microservices run-time metrics is received periodically from the \textit{QoS Analyzer} component in the \textit{Cloud layer}. The selected plan is then used to perform device level adaptation, such as reduce the sensor data transfer frequency, modify the communication protocol, etc. (e.g., device level scenario in Section \ref{sec:motivation}).
+At the **Fog layer** the lightweight computations on the sensed data and further architectural adaptations/re-configurations on the IoT devices, are performed. It consists of multiple Compute Node's made by a _Compute_ and an _IoT Adapter_ components. The former is responsible for performing preliminary computations on the sensed data, such as data aggregation, cleaning, etc. The _IoT Adapter_ is responsible for handling the adaptation concerns at the device level. To this aim, it makes use of QoS goals and ensures that these goals are met by continuously monitoring and analysing the QoS data obtained from the devices. In case of any deviations from the defined QoS goals, it identifies a suitable adaptation plan based on the operational context of the IoT devices and the run-time metrics of microservices that are directly or indirectly associated with the IoT devices. The information on the microservices run-time metrics is received periodically from the _QoS Analyzer_ component in the **Cloud layer**. The selected plan is then used to perform device level adaptation, such as reduce the sensor data transfer frequency, modify the communication protocol, etc.
 
-Heavyweight computations are performed at the Cloud layer. It consists of four main layers. 
+Heavyweight computations are performed at the **Cloud layer**. It consists of four main layers. 
 
-\textbf{\textit{1) Application Infrastructure Layer:}} Its purpose is to execute 
-Application level adaptation is based on users goals. The application's functionalities are combined by the users as abstract goals (e.g., application level scenario in Section \ref{sec:motivation}) that can be refined at run-time through a dynamic selection of microservices whose execution allows users to achieve their goals. 
-%It consists of three main components:
-%
-The { \em User Goal Parser} parses the abstract user goals and translates them to the format as required by the \textit{Service Manager}. Goals are specified via the goal model in Section~\ref{sec:goalModel}.
-%
-The {\em Service Manager} uses the parsed user goals 
-%form the User Goal Parser 
-to identify the microservices related to the functionalities specified in the user goals. It employs a service selection algorithm~(Section~\ref{sec:servicemanager}) to dynamically select microservices. 
-%
-% iii)~\textit{API Gateway:} it performs the routing of the requests from the \textit{Service Manager} to the corresponding microservices.
-%
-%\textbf{\textit{2) Microservice Layer:}} It consists of the set of microservices implementing the functionalities of a given microservice-based IoT system, each deployed on a container. 
-%
-The {\em Management Infrastructure} is responsible for gathering different run-time metrics of the different microservices (memory consumed, context information such as location, ip, etc.) and the container environments. It further provides information on the status of the microservices, manages them, and executes adaptation, if needed. %
-% It consists of i) \textit{Log Aggregator}, ii) \textit{Container Manager} and iii) \textit{Metrics Collector} for extracting run-time logs (to extract QoS information), managing container lifecycle and collecting run-time metrics of the microservices respectively (memory consumed, context information such as location, ip, etc.).
-%
-% \textbf{\textit{4) Adaptation Infrastructure Layer:}} This is a dedicated layer 
-%
+    1. _Application Infrastructure Layer:_ Its purpose is to execute Application level adaptation is based on users goals. The application's functionalities are combined by the users as abstract goals that can be refined at run-time through a dynamic selection of microservices whose execution allows users to achieve their goals. It consists of three main components. The _i)User Goal Parser_ parses the abstract user goals and translates them to the format as required by the ii)_Service Manager_. Goals are specified via the goal model (as discussed in the paper). The _Service Manager_ uses the parsed user goals to identify the microservices related to the functionalities specified in the user goals. It employs a service selection algorithm to dynamically select microservices. The _API Gateway_ it performs the routing of the requests from the _Service Manager_ to the corresponding microservices.
+
+    2. _Microservice Layer:_ It consists of the set of microservices implementing the functionalities of a given microservice-based IoT system, each deployed on a container. 
+
+    3. _Management Infrastructure Layer:_ It is responsible for gathering different run-time metrics of the different microservices (memory consumed, context information such as location, ip, etc.) and the container environments. It further provides information on the status of the microservices, manages them, and executes adaptation, if needed. It consists of i) \textit{Log Aggregator}, ii) \textit{Container Manager} and iii) \textit{Metrics Collector} for extracting run-time logs (to extract QoS information), managing container lifecycle and collecting run-time metrics of the microservices respectively (memory consumed, context information such as location, ip, etc.).
+
+    4. _Adaptation Infrastructure Layer:_ This is a dedicated layer 
 Several components provide mechanisms for effectively supporting adaptations at different levels. They are responsible for collecting the context and QoS data from the Fog and Management Infrastructure layers. They leverage these data to continuously identify the need for adaptation and further decide on the best adaptation strategy based on the overall QoS goals of the system. 
 %
 Three different data stores are provided. i)~\textit{IoT QoS Store} for storing the QoS of the different IoT devices obtained from \textit{Fog} layer; ii)~\textit{Service QoS Store} for storing the QoS information of the microservices available from the \textit{Metrics Collector} and iii)~\textit{Context QoS Store} for storing the  context information on microservices obtained from the \textit{Metrics Collector} and \textit{Container Manager}. 
